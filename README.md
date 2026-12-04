@@ -1,0 +1,2 @@
+# CUTLY
+Music streaming platform

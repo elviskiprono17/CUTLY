@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-full: 0px;
+  --color-cutly: #FF3131;
+  --color-cutly-dark: #D91E1E;
+  --color-upvote: #22C55E;
+  --color-downvote: #FF3131;
+}
+
+:root {
+  --bg-primary: #F2F3F6;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #E6E7EC;
+  --bg-hover: #ECECF1;
+  --bg-invert: #0B0B0F;
+  --text-primary: #0B0B0F;
+  --text-secondary: #4B4B57;
+  --text-muted: #7B7B8A;
+  --border-subtle: rgba(11, 11, 15, 0.08);
+  --border-strong: rgba(11, 11, 15, 0.16);
+  --surface-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  --cutly-red: #FF3131;
+  --cutly-red-hover: #E02121;
+  --cutly-red-tint: rgba(255, 49, 49, 0.1);
+  --upvote-green: #16A34A;
+  --upvote-green-tint: rgba(22, 163, 74, 0.12);
+  --downvote-red: #FF3131;
+  --downvote-red-tint: rgba(255, 49, 49, 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --bg-primary: #08080B;
+  --bg-surface: #111116;
+  --bg-elevated: #1A1A22;
+  --bg-hover: #21212B;
+  --bg-invert: #FFFFFF;
+  --text-primary: #F5F5F7;
+  --text-secondary: #A4A4B3;
+  --text-muted: #6C6C7A;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --surface-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --cutly-red: #FF3131;
+  --cutly-red-hover: #FF4848;
+  --cutly-red-tint: rgba(255, 49, 49, 0.14);
+  --upvote-green: #22C55E;
+  --upvote-green-tint: rgba(34, 197, 94, 0.15);
+  --downvote-red: #FF3131;
+  --downvote-red-tint: rgba(255, 49, 49, 0.15);
+  color-scheme: dark;
+}
+
+/* Strictly angular sharp corners across every UI element */
+*, *::before, *::after {
+  border-radius: 0px !important;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Cool angular chamfered cuts for featured hero cards & badges */
+.cut-chamfer {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.cut-chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.cut-chamfer-tr {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+/* Sleek angular scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cutly-red);
+}
+
+/* Sleek sharp rectangular range sliders */
+input[type="range"].cutly-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--bg-elevated);
+  height: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].cutly-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  background: var(--cutly-red);
+  border: none;
+  cursor: pointer;
+}
+
+input[type="range"].cutly-range::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  background: var(--cutly-red);
+  border: none;
+  border-radius: 0px;
+  cursor: pointer;
+}
